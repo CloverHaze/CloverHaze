@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="Srinivas (CloverHaze) — Vibe coding my way through circuits and code. keep trying.">
+  <defs>
+    <style>
+      .mono {
+        font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+      }
+      .title-text {
+        font-size: 13px;
+        fill: #8b949e;
+        letter-spacing: 0.4px;
+      }
+      .prompt-sym {
+        font-size: 16px;
+        font-weight: 700;
+        fill: #00e5ff;
+      }
+      .prompt-cmd {
+        font-size: 16px;
+        fill: #8b949e;
+      }
+      .hero-name {
+        font-size: 46px;
+        font-weight: 800;
+        fill: #00ff9c;
+        letter-spacing: 1.5px;
+      }
+      .hero-handle {
+        font-size: 20px;
+        font-weight: 600;
+        fill: #00e5ff;
+      }
+      .tagline-text {
+        font-size: 20px;
+        font-weight: 500;
+        fill: #e6edf3;
+      }
+      .meta-text {
+        font-size: 13px;
+        fill: #6e7681;
+      }
+      .status-ok {
+        font-size: 13px;
+        font-weight: 700;
+        fill: #00ff9c;
+      }
+
+      @keyframes blink {
+        0%, 49% { opacity: 1; }
+        50%, 100% { opacity: 0; }
+      }
+      .cursor {
+        animation: blink 1s step-end infinite;
+      }
+
+      @keyframes typingReveal {
+        0% { width: 0px; }
+        100% { width: 760px; }
+      }
+      .reveal-rect {
+        animation: typingReveal 2.8s steps(56, end) 0.4s forwards;
+      }
+
+      @keyframes scanlineMove {
+        0% { transform: translateY(0px); opacity: 0.18; }
+        50% { opacity: 0.28; }
+        100% { transform: translateY(220px); opacity: 0.12; }
+      }
+      .scan-beam {
+        animation: scanlineMove 4.5s linear infinite;
+      }
+
+      @keyframes pulseGlow {
+        0%, 100% { opacity: 0.45; }
+        50% { opacity: 0.9; }
+      }
+      .border-glow {
+        animation: pulseGlow 3.2s ease-in-out infinite;
+      }
+    </style>
+
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d1117" />
+      <stop offset="55%" stop-color="#0b131e" />
+      <stop offset="100%" stop-color="#0d1117" />
+    </linearGradient>
+
+    <linearGradient id="neonLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00ff9c" stop-opacity="0.85" />
+      <stop offset="50%" stop-color="#00e5ff" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#00ff9c" stop-opacity="0.85" />
+    </linearGradient>
+
+    <linearGradient id="scanBeamGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#00ff9c" stop-opacity="0" />
+      <stop offset="50%" stop-color="#00ff9c" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#00e5ff" stop-opacity="0" />
+    </linearGradient>
+
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1b2636" stroke-width="0.7" opacity="0.45" />
+    </pattern>
+
+    <pattern id="scanlines" width="4" height="4" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="4" y2="0" stroke="#000000" stroke-width="1.5" opacity="0.22" />
+    </pattern>
+
+    <filter id="neonShadow" x="-10%" y="-20%" width="120%" height="140%">
+      <feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#00ff9c" flood-opacity="0.45" />
+    </filter>
+
+    <clipPath id="terminalBodyClip">
+      <rect x="24" y="58" width="1152" height="222" rx="0" />
+    </clipPath>
+
+    <clipPath id="taglineClip">
+      <rect class="reveal-rect" x="84" y="198" width="0" height="34" />
+    </clipPath>
+  </defs>
+
+  <!-- Canvas background -->
+  <rect width="1200" height="300" fill="url(#bgGrad)" rx="14" />
+  <rect width="1200" height="300" fill="url(#grid)" rx="14" />
+
+  <!-- Terminal Window Frame -->
+  <rect x="24" y="20" width="1152" height="260" rx="12" fill="#0d1117" fill-opacity="0.92" stroke="url(#neonLine)" stroke-width="1.5" class="border-glow" />
+
+  <!-- Title Bar -->
+  <path d="M 24 32 Q 24 20 36 20 L 1164 20 Q 1176 20 1176 32 L 1176 58 L 24 58 Z" fill="#161b22" />
+  <line x1="24" y1="58" x2="1176" y2="58" stroke="#21262d" stroke-width="1" />
+
+  <!-- Window Control Dots -->
+  <circle cx="48" cy="39" r="6.5" fill="#ff5f56" />
+  <circle cx="70" cy="39" r="6.5" fill="#ffbd2e" />
+  <circle cx="92" cy="39" r="6.5" fill="#27c93f" />
+
+  <!-- Terminal Title -->
+  <text x="600" y="43" text-anchor="middle" class="mono title-text">cloverhaze@bits-goa: ~/profile — zsh</text>
+
+  <!-- Scanline Effects inside terminal body -->
+  <g clip-path="url(#terminalBodyClip)">
+    <rect x="24" y="58" width="1152" height="222" fill="url(#scanlines)" />
+    <rect x="24" y="42" width="1152" height="36" fill="url(#scanBeamGrad)" class="scan-beam" />
+  </g>
+
+  <!-- Line 1: whoami -->
+  <text x="58" y="96" class="mono prompt-sym">$</text>
+  <text x="76" y="96" class="mono prompt-cmd">whoami</text>
+
+  <!-- Name & Handle -->
+  <text x="58" y="150" class="mono hero-name" filter="url(#neonShadow)">Srinivas</text>
+  <text x="298" y="150" class="mono hero-handle">@CloverHaze</text>
+
+  <!-- Line 2: tagline -->
+  <text x="58" y="190" class="mono prompt-sym">$</text>
+  <text x="76" y="190" class="mono prompt-cmd">cat tagline.txt</text>
+
+  <!-- Tagline with typing reveal -->
+  <text x="58" y="222" class="mono prompt-sym">&gt;</text>
+  <g clip-path="url(#taglineClip)">
+    <text x="84" y="222" class="mono tagline-text">Vibe coding my way through circuits and code. keep trying.</text>
+  </g>
+
+  <!-- Blinking block cursor -->
+  <rect x="842" y="205" width="11" height="20" rx="1.5" fill="#00ff9c" class="cursor" />
+
+  <!-- Bottom status bar inside terminal -->
+  <text x="58" y="262" class="mono meta-text">ECE '30 • BITS Pilani, Goa Campus • Bengaluru / Goa</text>
+  <text x="1142" y="262" text-anchor="end" class="mono status-ok">[STATUS: ONLINE]</text>
+</svg>
