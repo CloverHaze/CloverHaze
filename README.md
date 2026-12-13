@@ -80,6 +80,19 @@ cloverhaze@bits-goa:~$ cat about.txt
 
 ---
 
+<!-- ==================== DASHBOARD ==================== -->
+<h2 align="center"><code>$ ./dashboard --live</code></h2>
+
+<div align="center">
+  <a href="https://cloverhaze.github.io/CloverHaze/" target="_blank" rel="noopener noreferrer">
+    <img src="./assets/dashboard-preview.png" alt="CloverHaze personal GitHub stats dashboard preview" width="100%" />
+  </a>
+  <br />
+  <sub>Click the preview to open the live interactive dashboard on GitHub Pages.</sub>
+</div>
+
+---
+
 <!-- ==================== GITHUB STATS ==================== -->
 <h2 align="center"><code>$ neofetch --github</code></h2>
 

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CloverHaze — My Stats</title>
+  <meta name="description" content="Personal GitHub analytics dashboard for Srinivas (CloverHaze)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="page-bg">
+    <main class="app-window" aria-label="GitHub Stats Dashboard">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <a href="https://github.com/CloverHaze" class="brand" target="_blank" rel="noopener noreferrer" aria-label="CloverHaze GitHub Profile">
+            <img src="https://github.com/CloverHaze.png?size=64" alt="CloverHaze logo" class="brand-logo" width="24" height="24" />
+            <span class="brand-name">CloverHaze</span>
+          </a>
+          <div class="beta-pill" title="Toggle neon accent pulse">
+            <span class="beta-label">BETA</span>
+            <button type="button" id="betaToggle" class="toggle-switch" role="switch" aria-checked="true" aria-label="Toggle neon accent mode">
+              <span class="toggle-knob"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="notif-wrapper">
+            <button type="button" id="notifBtn" class="icon-btn" aria-label="Notifications" aria-expanded="false">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+              </svg>
+              <span class="notif-dot" aria-hidden="true"></span>
+            </button>
+            <div id="notifPopover" class="notif-popover hidden" role="status">
+              <div class="notif-title">Sync Status</div>
+              <div id="notifBody" class="notif-body">Loaded from <code>data/stats.json</code></div>
+            </div>
+          </div>
+          <a href="https://github.com/CloverHaze" target="_blank" rel="noopener noreferrer" class="avatar-link" aria-label="Srinivas GitHub Avatar">
+            <img src="https://github.com/CloverHaze.png?size=64" alt="Srinivas avatar" class="user-avatar" width="28" height="28" />
+          </a>
+        </div>
+      </header>
+
+      <!-- Page Header & Filters -->
+      <section class="page-header" aria-label="Dashboard Header and Filters">
+        <div class="title-group">
+          <h1 class="page-title">My stats</h1>
+          <a href="https://github.com/CloverHaze" target="_blank" rel="noopener noreferrer" class="title-link-btn" title="Open github.com/CloverHaze" aria-label="Open GitHub Profile">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+            </svg>
+          </a>
+        </div>
+
+        <div class="filters-bar">
+          <!-- Time Range Filter -->
+          <div class="filter-control">
+            <label for="timeRangeSelect" class="sr-only">Time range</label>
+            <select id="timeRangeSelect" class="select-input" aria-label="Time range">
+              <option value="week">Past week</option>
+              <option value="month" selected>Past month</option>
+              <option value="quarter">Past quarter</option>
+              <option value="year">Past year</option>
+            </select>
+          </div>
+
+          <!-- Repos Multi-Select Filter -->
+          <div class="filter-control multiselect" id="repoFilterContainer">
+            <button type="button" id="repoFilterBtn" class="select-input multiselect-btn" aria-haspopup="listbox" aria-expanded="false">
+              <span id="repoFilterLabel">All repos</span>
+              <svg class="chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div id="repoDropdown" class="multiselect-menu hidden" role="listbox" aria-multiselectable="true">
+              <div class="multiselect-actions">
+                <button type="button" id="selectAllRepos" class="text-action">Select all</button>
+                <button type="button" id="clearAllRepos" class="text-action">Clear</button>
+              </div>
+              <div id="repoOptionsList" class="multiselect-list"></div>
+            </div>
+          </div>
+
+          <!-- Language Filter -->
+          <div class="filter-control">
+            <label for="languageSelect" class="sr-only">Language filter</label>
+            <select id="languageSelect" class="select-input" aria-label="Language filter">
+              <option value="all" selected>All languages</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- KPI Row 1 (4 cards) -->
+      <section class="kpi-grid kpi-grid-4" aria-label="Primary Metrics">
+        <article class="kpi-card" data-kpi="commits">
+          <div class="kpi-label">Total commits</div>
+          <div class="kpi-value" id="kpi-commits-val">0</div>
+          <div class="kpi-divider"></div>
+          <div class="kpi-delta" id="kpi-commits-delta">—</div>
+        </article>
+
+        <article class="kpi-card" data-kpi="prs">
+          <div class="kpi-label">PRs merged</div>
+          <div class="kpi-value" id="kpi-prs-val">0</div>
+          <div class="kpi-divider"></div>
+          <div class="kpi-delta" id="kpi-prs-delta">—</div>
+        </article>
+
+        <article class="kpi-card" data-kpi="repos">
+          <div class="kpi-label">Repos contributed to</div>
+          <div class="kpi-value" id="kpi-repos-val">0</div>
+          <div class="kpi-divider"></div>
+          <div class="kpi-delta" id="kpi-repos-delta">—</div>
+        </article>
+
+        <article class="kpi-card" data-kpi="stars">
+          <div class="kpi-label">Stars earned</div>
+          <div class="kpi-value" id="kpi-stars-val">0</div>
+          <div class="kpi-divider"></div>
+          <div class="kpi-delta" id="kpi-stars-delta">—</div>
+        </article>
+      </section>
+
+      <!-- KPI Row 2 (3 cards) -->
+      <section class="kpi-grid kpi-grid-3" aria-label="Streak and Velocity Metrics">
+        <article class="kpi-card" data-kpi="currentStreak">
+          <div class="kpi-label">Current streak</div>
+          <div class="kpi-value" id="kpi-currentStreak-val">0d</div>
+          <div class="kpi-divider"></div>
+          <div class="kpi-delta" id="kpi-currentStreak-delta">—</div>
+        </article>
+
+        <article class="kpi-card" data-kpi="longestStreak">
+          <div class="kpi-label">Longest streak</div>
+          <div class="kpi-value" id="kpi-longestStreak-val">0d</div>
+          <div class="kpi-divider"></div>
+          <div class="kpi-delta" id="kpi-longestStreak-delta">—</div>
+        </article>
+
+        <article class="kpi-card" data-kpi="medianMerge">
+          <div class="kpi-label">Median time to merge a PR</div>
+          <div class="kpi-value" id="kpi-medianMerge-val">—</div>
+          <div class="kpi-divider"></div>
+          <div class="kpi-delta" id="kpi-medianMerge-delta">—</div>
+        </article>
+      </section>
+
+      <!-- Charts Grid (2 columns) -->
+      <section class="charts-grid" aria-label="Analytics Charts">
+        <!-- Chart 1: Commits over time -->
+        <article class="chart-card">
+          <div class="chart-header">
+            <h2 class="chart-title">Commits over time</h2>
+            <select id="commitModeSelect" class="select-input select-compact" aria-label="Commits chart mode">
+              <option value="cumulative" selected>Cumulative</option>
+              <option value="daily">Daily</option>
+            </select>
+          </div>
+          <div class="chart-body">
+            <canvas id="commitsOverTimeChart"></canvas>
+            <div class="empty-state hidden" id="empty-commitsOverTime">No commits in this window.</div>
+          </div>
+        </article>
+
+        <!-- Chart 2: Commits per repo -->
+        <article class="chart-card">
+          <div class="chart-header">
+            <h2 class="chart-title">Commits per repo</h2>
+          </div>
+          <div class="chart-body">
+            <canvas id="commitsPerRepoChart"></canvas>
+            <div class="empty-state hidden" id="empty-commitsPerRepo">No repo commits in this window.</div>
+          </div>
+        </article>
+
+        <!-- Chart 3: PRs merged over time -->
+        <article class="chart-card">
+          <div class="chart-header">
+            <h2 class="chart-title">PRs merged over time</h2>
+            <span class="chart-badge">Cumulative</span>
+          </div>
+          <div class="chart-body">
+            <canvas id="prsMergedChart"></canvas>
+            <div class="empty-state hidden" id="empty-prsMerged">No merged PRs in this window.</div>
+          </div>
+        </article>
+
+        <!-- Chart 4: Language breakdown -->
+        <article class="chart-card">
+          <div class="chart-header">
+            <h2 class="chart-title">Language breakdown</h2>
+            <span class="chart-badge">By bytes</span>
+          </div>
+          <div class="chart-body">
+            <canvas id="languagesChart"></canvas>
+            <div class="empty-state hidden" id="empty-languages">No language data for selected filters.</div>
+          </div>
+        </article>
+
+        <!-- Chart 5: Contribution heatmap (full width) -->
+        <article class="chart-card chart-card-full">
+          <div class="chart-header">
+            <h2 class="chart-title">Contribution heatmap</h2>
+            <div class="heatmap-legend" aria-label="Contribution intensity scale">
+              <span>Less</span>
+              <span class="heat-cell level-0"></span>
+              <span class="heat-cell level-1"></span>
+              <span class="heat-cell level-2"></span>
+              <span class="heat-cell level-3"></span>
+              <span class="heat-cell level-4"></span>
+              <span>More</span>
+            </div>
+          </div>
+          <div class="heatmap-wrapper" id="heatmapContainer"></div>
+        </article>
+      </section>
+
+      <!-- Footer -->
+      <footer class="app-footer">
+        <span class="footer-cmd"><code>$ cloverhaze --stats --public</code></span>
+        <span id="lastUpdatedText" class="footer-updated">Last updated —</span>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Floating Custom Tooltip -->
+  <div id="floatingTooltip" class="floating-tooltip hidden" role="tooltip"></div>
+</body>
+</html>
