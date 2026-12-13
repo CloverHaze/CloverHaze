@@ -1,17 +1,3 @@
-<!-- ==================== BANNER ==================== -->
-<div align="center">
-  <img src="./assets/banner.svg" alt="Srinivas (CloverHaze) — Vibe coding my way through circuits and code. keep trying." width="100%" />
-</div>
-
-<!-- ==================== TYPING ANIMATION ==================== -->
-<div align="center">
-  <a href="https://github.com/CloverHaze">
-    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&duration=3200&pause=1000&color=00FF9C&background=00000000&center=true&vCenter=true&width=750&lines=ECE+student+%40+BITS+Pilani%2C+Goa+Campus+('30);Electronics%2C+embedded+systems+%26+software;Vibe+coding+side+projects+with+AI+tools;Always+building%2C+breaking+%26+learning+something+new" alt="Animated typing tagline" width="100%" />
-  </a>
-</div>
-
----
-
 <!-- ==================== ABOUT ME ==================== -->
 <h2 align="center"><code>$ cat about.txt</code></h2>
 
